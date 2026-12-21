@@ -54,14 +54,35 @@ const selection = document.querySelectorAll('[data-screen]');
 const screenLink = document.querySelector('.display-screen');
 const screenImage = screenLink.querySelector('img');
 
+function revealScreen(button) {
+  if (!window.matchMedia('(max-width: 47rem)').matches) return;
+  const bounds = screenImage.getBoundingClientRect();
+  const viewport = window.visualViewport?.height || window.innerHeight;
+  if (bounds.bottom <= viewport) return;
+  // Keep the selected description in view, even on short screens.
+  const available = button.getBoundingClientRect().top - 12;
+  const distance = Math.min(bounds.bottom - viewport + 12, available);
+  if (distance > 0) {
+    window.scrollBy({
+      top: distance,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    });
+  }
+}
+
 selection.forEach(button => {
   button.addEventListener('click', () => {
+    if (button.getAttribute('aria-pressed') === 'true') {
+      revealScreen(button);
+      return;
+    }
     const screen = button.dataset.screen;
     selection.forEach(item => item.setAttribute('aria-pressed', String(button === item)));
     screenImage.src = './assets/' + screen + '.webp';
     screenImage.alt = screens[screen];
     screenLink.href = screenImage.src;
     screenLink.setAttribute('aria-label', button.firstElementChild.textContent + ' ekranını büyüt');
+    revealScreen(button);
   });
 });
 

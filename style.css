@@ -302,28 +302,56 @@ h2 em { display: inline-block; font-size: 1.13em; }
   max-width: 25em;
 }
 .summary { color: #44556f; }
-.tour-options { margin-top: 2rem; border-top: 1px solid #cad3e3; }
+.tour-options {
+  display: grid;
+  gap: .75rem;
+  margin-top: 2rem;
+}
 .tour-options button {
-  display: block;
   text-align: left;
   width: 100%;
+  min-width: 0;
   position: relative;
-  padding: 1.1rem 2rem 1.1rem 0;
-  border-bottom: 1px solid #cad3e3;
+  padding: 1rem 1.15rem;
+  border: 1px solid #c5d1e2;
+  border-radius: .625rem;
+  background: #fff;
+  color: #0c1a31;
+  box-shadow: 0 2px 4px #112f5910, 0 1px 1px #112f5909;
   font-size: 1.27rem;
   font-weight: 650;
   letter-spacing: -.035em;
+  transition: background-color .16s, border-color .16s, box-shadow .16s;
 }
-.tour-options button[aria-pressed="true"],
-.tour-options button:hover { color: #075bcd; }
+.tour-options button > span:first-child {
+  display: block;
+  padding-right: 2rem;
+  line-height: 1.3;
+}
+@media (hover: hover) {
+  .tour-options button:hover {
+    background: #f4f9ff;
+    border-color: #639be4;
+    box-shadow: 0 3px 8px #1645811a;
+    color: #0757bb;
+  }
+}
+.tour-options button[aria-pressed="true"] {
+  background: #e6f1ff;
+  border-color: #347bd5;
+  color: #074fae;
+  box-shadow: none;
+}
+.tour-options button:focus-visible { outline: 3px solid #0757bb; outline-offset: 3px; }
+.tour-options button:active { background: #d8e9ff; }
 .tour-options button::after, .tour-options button::before {
   content: '';
   width: 1rem;
   height: 2px;
-  background: currentColor;
+  background: #075bcd;
   position: absolute;
-  right: .3rem;
-  top: 1.95rem;
+  right: 1.2rem;
+  top: calc(1rem + .65em - 1px);
 }
 .tour-options button::before { transform: rotate(90deg); transition: transform .2s; }
 .tour-options button[aria-pressed="true"]::before { transform: rotate(0); }
@@ -522,7 +550,8 @@ dialog::backdrop { background: #010918d6; }
   h2 { font-size: clamp(2.75rem, 11vw, 4rem); }
   .tour-copy h2 { font-size: clamp(2rem, 9.7vw, 3.7rem); }
   .summary, .pricing header p { font-size: 1.0625rem; margin-top: .8rem; }
-  .tour-options button { font-size: 1.2rem; }
+  .tour-options button { font-size: 1.2rem; padding-inline: 1rem; }
+  .tour-inner { gap: 1.25rem; }
   .showcase { border-radius: 1.25rem; padding-block: 1.8rem; }
   .display-screen { width: min(62%, 15rem); }
   .price-details dl div { padding: 1.3rem 0; }
