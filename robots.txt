@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://biolightant.github.io/cari-hesap-defteri/sitemap.xml

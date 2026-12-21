@@ -1,0 +1,20 @@
+# Cari Hesap Defteri
+
+> Cari Hesap Defteri, esnaf ve küçük işletmelerin borç, alacak ve çeklerini internet bağlantısı olmadan takip edebildiği bir Android ve iOS uygulamasıdır.
+
+Firma bazında TL, USD ve EUR bakiyeleri izlenebilir. Gelir, gider ve evrak kaydı, çek vadesi hatırlatmaları, PDF paylaşımı, CSV aktarımı, uygulama kilidi ve yedekleme sunar.
+
+## Uygulama ve fiyatlar
+
+- [Cari Hesap Defteri](https://biolightant.github.io/cari-hesap-defteri/): Uygulamanın tanıtımı ve ekran görüntüleri.
+- [Fiyatlar](https://biolightant.github.io/cari-hesap-defteri/#fiyatlar): İlk 5 firma ücretsizdir. Yıllık abonelik 1.500 TL, tek ödemeyle sınırsız kullanım 4.500 TL’dir. Satın alma ekranındaki tutar geçerlidir.
+
+## Resmî indirme bağlantıları
+
+- [Google Play](https://play.google.com/store/apps/details?id=com.biolightapps.carihesapdefteri&hl=tr&gl=TR): Android.
+- [App Store](https://apps.apple.com/tr/app/cari-hesap-defteri/id6758787704?l=tr): iOS.
+
+## Destek ve gizlilik
+
+- [Biolight Apps desteği](https://biolightant.github.io/cari-hesap-defteri/#destek): İletişim bilgileri.
+- [Gizlilik politikası](https://biolightant.github.io/cari-hesap-defteri-privacy/)
