@@ -410,7 +410,7 @@ h2 em { display: inline-block; font-size: 1.13em; }
 .price-details dt { font-size: 1.2rem; font-weight: 500; letter-spacing: -.025em; }
 .price-details dd { font-weight: 650; font-size: clamp(1.6rem, 2.5vw, 2.4rem); letter-spacing: -.03em; white-space: nowrap; }
 .price-details dl div:first-child dd { color: #79b8ff; }
-.price-details small { font-size: .9rem; color: #bac4d6; display: block; margin-top: .2rem; }
+.price-details small { line-height: 1.45; text-wrap: balance; font-size: .9rem; color: #bac4d6; display: block; margin-top: .2rem; }
 .price-details p { font-size: .925rem; color: #bac4d6; line-height: 1.6; margin-top: 1.2rem; }
 .footer-inner { display: flex; align-items: start; justify-content: space-between; gap: 2rem; padding-block: 3.5rem; }
 .footer-inner .brand { font-size: 1.125rem; gap: .6rem; }
@@ -569,6 +569,9 @@ dialog::backdrop { background: #010918d6; }
   .badge { height: 3rem; }
 }
 @media (max-width: 30rem) {
+  .price-details dl div { gap: .625rem; }
+  .price-details dd { font-size: clamp(1.18rem, 5.8vw, 1.55rem); }
+  .price-details dt { font-size: 1rem; }
   .wide-label { display: none; }
   .short-label { display: inline; }
   .header-inner .download-link { min-height: 2.5rem; padding-inline: 1.05rem; }

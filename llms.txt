@@ -7,7 +7,7 @@ Firma bazında TL, USD ve EUR bakiyeleri izlenebilir. Gelir, gider ve evrak kayd
 ## Uygulama ve fiyatlar
 
 - [Cari Hesap Defteri](https://biolightant.github.io/cari-hesap-defteri/): Uygulamanın tanıtımı ve ekran görüntüleri.
-- [Fiyatlar](https://biolightant.github.io/cari-hesap-defteri/#fiyatlar): İlk 5 firma ücretsizdir. Yıllık abonelik 1.500 TL, tek ödemeyle sınırsız kullanım 4.500 TL’dir. Satın alma ekranındaki tutar geçerlidir.
+- [Fiyatlar](https://biolightant.github.io/cari-hesap-defteri/#fiyatlar): İlk 5 firma ücretsizdir. Yıllık abonelik 1.799,99 TL, tek ödemeyle sınırsız kullanım 5.399,99 TL’dir. Türkiye mağaza fiyatlarıdır. Satın alma sırasında uygulamada gösterilen güncel fiyat geçerlidir.
 
 ## Resmî indirme bağlantıları
 
