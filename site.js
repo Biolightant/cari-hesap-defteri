@@ -81,7 +81,62 @@ function openWith(link, dialog) {
   });
 }
 document.querySelectorAll('[data-zoom]').forEach(link => openWith(link, viewer));
-document.querySelectorAll('[data-download]').forEach(link => openWith(link, download));
+// Keep the source list explicit. Never forward raw query strings or visitor IDs.
+function campaignFor(locationHref, referringPage) {
+  const params = new URL(locationHref).searchParams;
+  const source = (params.get('utm_source') || '').trim().toLowerCase();
+  const channels = {
+    instagram: 'instagram', ig: 'instagram', whatsapp: 'whatsapp', wa: 'whatsapp',
+    forum: 'forum', excel: 'forum', excel_forum: 'forum', facebook: 'facebook',
+    google_ads: 'google_ads', googleads: 'google_ads'
+  };
+  if (Object.prototype.hasOwnProperty.call(channels, source)) return 'chd_' + channels[source];
+  if (params.has('gclid') || (source === 'google' && params.get('utm_medium') === 'cpc')) return 'chd_google_ads';
+  try {
+    const host = new URL(referringPage).hostname;
+    for (const network of ['instagram', 'facebook', 'whatsapp']) {
+      if (host === network + '.com' || host.endsWith('.' + network + '.com')) return 'chd_' + network;
+    }
+  } catch { /* No referrer available. */ }
+  return 'chd_web';
+}
+
+function detectStore(device) {
+  if (/Windows Phone/i.test(device.userAgent)) return null;
+  if (/Android/i.test(device.userAgent) || device.userAgentData?.platform === 'Android') return 'android';
+  if (/iPhone|iPad|iPod/i.test(device.userAgent) ||
+      (device.platform === 'MacIntel' && device.maxTouchPoints > 1)) return 'ios';
+  return null;
+}
+
+function configureDownloads() {
+  const campaign = campaignFor(window.location.href, document.referrer);
+  const store = detectStore(navigator);
+  let direct;
+  for (const link of document.querySelectorAll('[data-store]')) {
+    const url = new URL(link.href);
+    if (link.dataset.store === 'ios') {
+      url.searchParams.set('ct', campaign);
+    } else {
+      url.searchParams.set('utm_source', campaign);
+      url.searchParams.set('referrer', 'utm_source=' + campaign + '&utm_medium=referral&utm_campaign=CariHesapDefteri');
+    }
+    link.href = url.href;
+    if (store === link.dataset.store) direct = link.href;
+    if (store && link.closest('.store-links')) link.hidden = store !== link.dataset.store;
+  }
+  for (const link of document.querySelectorAll('[data-download]')) {
+    if (direct) {
+      link.href = direct;
+      link.classList.add('direct-store');
+      link.setAttribute('aria-label', store === 'ios' ? 'App Store’dan indir' : 'Google Play’den indir');
+    } else {
+      openWith(link, download);
+    }
+  }
+}
+configureDownloads();
+
 
 for (const dialog of [download, viewer]) {
   dialog.querySelector('[data-close]').addEventListener('click', () => dialog.close());

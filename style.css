@@ -567,3 +567,5 @@ dialog::backdrop { background: #010918d6; }
   .benefits li:nth-child(even) { justify-self: center; }
   h1 { font-size: 12vw; }
 }
+
+.store-links a[hidden], .direct-store svg { display: none; }
